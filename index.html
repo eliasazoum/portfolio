@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Iliass Azoum – Portfolio</title>
+  <meta name="description" content="Portfolio of Iliass Azoum — final‑year Computer Science student and software engineer focusing on Node.js, Laravel and DevOps." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0b0c10;
+      --panel: #111218;
+      --text: #e6e6e6;
+      --muted: #b3b3b3;
+      --brand: #6ee7b7;
+      --brand-2:#38bdf8;
+      --stroke: #20212a;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 16px;
+    }
+    @media (prefers-color-scheme: light){
+      :root{ --bg:#f7f7fb; --panel:#ffffff; --text:#0e0f13; --muted:#4b4d57; --stroke:#e7e8ef; --shadow:0 8px 24px rgba(0,0,0,.06);} 
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text); background:radial-gradient(1200px 800px at 80% -10%, rgba(56,189,248,.15), transparent 60%),
+      radial-gradient(800px 600px at -10% 10%, rgba(110,231,183,.12), transparent 55%), var(--bg);
+      line-height:1.6;
+    }
+    a{color:inherit}
+    .wrap{max-width:1100px;margin:0 auto;padding:28px}
+    header{
+      position:sticky; top:0; backdrop-filter:saturate(140%) blur(6px); z-index:50;
+      border-bottom:1px solid var(--stroke);
+      background:linear-gradient(180deg, rgba(0,0,0,.18), rgba(0,0,0,0));
+    }
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+    .logo{
+      width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
+      background:linear-gradient(135deg,var(--brand),var(--brand-2)); color:#0b0c10; font-weight:800;
+      box-shadow:var(--shadow);
+    }
+    .brand h1{font-size:1.1rem;margin:0}
+    .brand small{display:block;color:var(--muted);font-weight:500;margin-top:2px}
+    .nav a.btn{padding:10px 14px;border:1px solid var(--stroke);border-radius:12px;text-decoration:none}
+    .nav .cta{background:linear-gradient(135deg,var(--brand),var(--brand-2)); color:#0b0c10; font-weight:700;border:none}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center;padding:38px 0}
+    .card{background:var(--panel); border:1px solid var(--stroke); border-radius:var(--radius); box-shadow:var(--shadow)}
+    .hero .intro{padding:28px}
+    .kicker{color:var(--brand);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem}
+    .hero h2{font-size:clamp(1.8rem, 3.6vw, 3rem);line-height:1.15;margin:.3em 0 .5em}
+    .tagline{color:var(--muted);max-width:60ch}
+    .tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px}
+    .tag{font-family:"Fira Code", monospace;font-size:.85rem;padding:6px 10px;border-radius:999px;border:1px dashed var(--stroke);color:var(--muted)}
+    .contact-row{margin-top:18px;display:flex;flex-wrap:wrap;gap:12px}
+    .chip{display:inline-flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;border:1px solid var(--stroke);text-decoration:none;color:var(--text)}
+    .chip svg{width:18px;height:18px}
+
+    .hero .meta{padding:0;overflow:hidden}
+    .meta .stat{padding:18px;border-bottom:1px solid var(--stroke)}
+    .meta .stat:last-child{border-bottom:none}
+    .stat strong{display:block;font-size:1.1rem}
+    .stat span{color:var(--muted)}
+
+    /* Sections */
+    section{margin:44px 0}
+    section h3{margin:0 0 14px;font-size:1.3rem}
+    .grid{display:grid;gap:18px}
+    .two{grid-template-columns:1fr 1fr}
+    .three{grid-template-columns:repeat(3,1fr)}
+
+    /* Cards */
+    .item{padding:22px}
+    .item h4{margin:0 0 6px;font-size:1.05rem}
+    .item .sub{color:var(--muted);font-size:.95rem}
+    .bullet{margin:10px 0 0 0;padding-left:18px}
+    .bullet li{margin:6px 0}
+
+    /* Timeline */
+    .timeline{position:relative}
+    .timeline:before{content:"";position:absolute;left:14px;top:0;bottom:0;width:2px;background:linear-gradient(var(--brand),var(--brand-2))}
+    .t{position:relative;padding-left:36px}
+    .t:before{content:"";position:absolute;left:6px;top:8px;width:16px;height:16px;border-radius:50%;background:var(--panel);border:2px solid var(--brand)}
+
+    /* Footer */
+    footer{margin:50px 0 10px;color:var(--muted);text-align:center}
+
+    /* Responsive */
+    @media (max-width: 900px){
+      .hero{grid-template-columns:1fr}
+      .three{grid-template-columns:1fr}
+      .two{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top">
+        <div class="logo">IA</div>
+        <div>
+          <h1>Iliass Azoum</h1>
+          <small>Final‑Year CS Student · Software Engineer</small>
+        </div>
+      </a>
+      <nav style="display:flex;gap:10px">
+        <a class="btn" href="#projects">Projects</a>
+        <a class="btn" href="#experience">Experience</a>
+        <a class="btn" href="#skills">Skills</a>
+        <a class="btn cta" href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="intro card">
+        <span class="kicker">Hello, I’m Iliass 👋</span>
+        <h2>Building useful web apps with <span style="background:linear-gradient(135deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent">Node.js</span> & <span style="background:linear-gradient(135deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent">Laravel</span>.</h2>
+        <p class="tagline">Highly motivated computer science student with hands‑on experience in software engineering and a passion for crafting clean, secure, and maintainable web services.</p>
+        <div class="tags" aria-label="Core stack">
+          <span class="tag">Node.js</span>
+          <span class="tag">Express</span>
+          <span class="tag">MongoDB</span>
+          <span class="tag">Laravel</span>
+          <span class="tag">PHP</span>
+          <span class="tag">Docker</span>
+          <span class="tag">Kubernetes</span>
+          <span class="tag">CI/CD</span>
+        </div>
+        <div class="contact-row">
+          <a class="chip" href="mailto:iliassazoum@gmail.com" aria-label="Email">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="m22 6-10 7L2 6"/></svg>
+            <span>iliassazoum@gmail.com</span>
+          </a>
+          <a class="chip" href="tel:+212760157930" aria-label="Phone">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.09 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.86.3 1.7.57 2.5a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.58-1.12a2 2 0 0 1 2.11-.45c.8.27 1.64.45 2.5.57A2 2 0 0 1 22 16.92z"/></svg>
+            <span>+212 760 157 930</span>
+          </a>
+          <a class="chip" href="https://www.linkedin.com/in/iliass-azoum-141568172/" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM.5 8h4V24h-4V8zm7.5 0h3.8v2.2h.05c.53-1 1.83-2.2 3.77-2.2C20.4 8 24 10.5 24 16v8h-4v-7c0-3.2-1.2-5.4-4-5.4-2.17 0-3.45 1.46-4.02 2.87-.21.5-.26 1.2-.26 1.9V24H8V8z"/></svg>
+            <span>LinkedIn</span>
+          </a>
+          <span class="chip" aria-label="Location">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Casablanca, Morocco</span>
+          </span>
+        </div>
+      </div>
+      <div class="meta card">
+        <div class="stat"><strong>2</strong><span>Industry internships</span></div>
+        <div class="stat"><strong>Full‑stack</strong><span>Node.js • Express • MongoDB</span></div>
+        <div class="stat"><strong>Backend</strong><span>PHP • Laravel</span></div>
+        <div class="stat"><strong>DevOps</strong><span>Docker • K8s • CI/CD • Linux</span></div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <h3>Featured Project</h3>
+      <div class="card grid two">
+        <div class="item">
+          <h4>Goal Manager — MERN app</h4>
+          <div class="sub">React • Node • Express • MongoDB • JWT • Redux Toolkit</div>
+          <ul class="bullet">
+            <li>Custom REST API built with Node.js, Express, MongoDB, and Mongoose.</li>
+            <li>JWT authentication + protected routes with Redux Toolkit on the client.</li>
+            <li>State management for goal CRUD, clean UI and secure flows.</li>
+            <li>Deployed on Render.com.</li>
+          </ul>
+          <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+            <a class="btn" href="#" onclick="alert('Add your live demo URL or repo link here!')">Live Demo</a>
+            <a class="btn" href="#" onclick="alert('Add your GitHub repository URL here!')">Source Code</a>
+          </div>
+        </div>
+        <div class="item" style="display:grid;align-content:center">
+          <pre style="margin:0; background:var(--panel); border:1px solid var(--stroke); border-radius:12px; padding:16px; overflow:auto"><code class="code">POST /api/goals
+Authorization: Bearer &lt;jwt&gt;
+{
+  "title": "Get internship",
+  "status": "in-progress"
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience">
+      <h3>Experience</h3>
+      <div class="card item timeline">
+        <div class="t">
+          <h4>Node.js Developer — 3WRIF Web Agency</h4>
+          <div class="sub">Nador, Morocco · Sep 2022 – Oct 2022</div>
+          <ul class="bullet">
+            <li>Developed an e‑commerce REST API with Stripe payments.</li>
+            <li>Implemented authentication & CRUD using JWT; built MongoDB models and routers.</li>
+            <li>Integrated React frontend with Node/Stripe; wrote technical documentation.</li>
+          </ul>
+        </div>
+        <div class="t">
+          <h4>PHP Developer — AfriqIndus</h4>
+          <div class="sub">Agadir, Morocco · Jul 2022 – Sep 2022</div>
+          <ul class="bullet">
+            <li>Built a CMMS web app using Laravel (PHP) and Vue.js.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <h3>Skills</h3>
+      <div class="grid three">
+        <div class="card item">
+          <h4>Frameworks</h4>
+          <div class="sub">Node.js, Express.js, PHP, Laravel</div>
+        </div>
+        <div class="card item">
+          <h4>DevOps & Tools</h4>
+          <div class="sub">Docker, Kubernetes, Ansible, CI/CD, Linux, Git, Scripting</div>
+        </div>
+        <div class="card item">
+          <h4>Interests</h4>
+          <div class="sub">Software Development · DevOps · Agile Methodologies</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education">
+      <h3>Education</h3>
+      <div class="card item">
+        <h4>Computer Science Degree</h4>
+        <div class="sub">Mohammed VI International Academy of Civil Aviation · 2020 – 2023</div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <h3>Contact</h3>
+      <div class="card" style="padding:22px">
+        <form onsubmit="return sendEmail(event)" class="grid two" aria-label="Contact form">
+          <label>
+            <span>Name</span>
+            <input required name="name" class="in" placeholder="Your name" />
+          </label>
+          <label>
+            <span>Email</span>
+            <input required type="email" name="email" class="in" placeholder="you@example.com" />
+          </label>
+          <label class="two">
+            <span>Message</span>
+            <textarea required name="message" class="in" rows="5" placeholder="Hi Iliass, I’d like to…"></textarea>
+          </label>
+          <div>
+            <button class="btn cta" type="submit">Send</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="y"></span> · Built with HTML/CSS/JS by Iliass Azoum · Casablanca, MA
+    </footer>
+  </main>
+
+  <script>
+    // util styles for inputs
+    document.querySelectorAll('.in').forEach(el=>{
+      el.style.width = '100%';
+      el.style.padding = '12px 14px';
+      el.style.border = '1px solid var(--stroke)';
+      el.style.borderRadius = '12px';
+      el.style.background = 'var(--panel)';
+      el.style.color = 'var(--text)';
+      el.style.outline = 'none';
+    });
+
+    // contact handler
+    function sendEmail(e){
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(e.target).entries());
+      const subject = encodeURIComponent('Hello from '+data.name);
+      const body = encodeURIComponent(data.message + '\n\n— ' + data.name + ' (' + data.email + ')');
+      window.location.href = `mailto:iliassazoum@gmail.com?subject=${subject}&body=${body}`;
+      return false;
+    }
+
+    // year
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    // smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        const id = a.getAttribute('href');
+        if(id.length>1){ e.preventDefault(); document.querySelector(id).scrollIntoView({behavior:'smooth'}); }
+      });
+    });
+
+    // tiny easter egg: copy email button on double click
+    document.querySelectorAll('.chip[href^="mailto:"]').forEach(el=>{
+      el.addEventListener('dblclick', async (e)=>{
+        e.preventDefault();
+        try{ await navigator.clipboard.writeText('iliassazoum@gmail.com'); el.querySelector('span').textContent = 'Copied!'; setTimeout(()=>{ el.querySelector('span').textContent = 'iliassazoum@gmail.com'; }, 1200); }catch{}
+      })
+    })
+  </script>
+
+  <!-- JSON‑LD Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Iliass Azoum",
+    "jobTitle": "Software Engineer / Final‑Year Computer Science Student",
+    "email": "mailto:iliassazoum@gmail.com",
+    "telephone": "+212760157930",
+    "address": {"@type":"PostalAddress","addressLocality":"Casablanca","addressCountry":"MA"},
+    "url": "",
+    "sameAs": ["https://www.linkedin.com/in/iliass-azoum-141568172/"]
+  }
+  </script>
+</body>
+</html>
